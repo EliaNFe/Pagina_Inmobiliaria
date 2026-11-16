@@ -2,8 +2,17 @@
 import Image from "next/image"
 import { Caveat } from "next/font/google"
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight, Building2, Home as House, MapPin, MessageCircle, SlidersHorizontal, Trees } from "lucide-react"
-import { getConfiguracion, getPropiedadesDestacadas, getPropiedades } from "@/lib/supabase"
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Building2,
+  Home as House,
+  LandPlot,
+  MapPin,
+  MessageCircle,
+  Trees,
+} from "lucide-react"
+import { getConfiguracion, getPropiedadesDestacadas, getPropiedades, getConteoPorTipo } from "@/lib/supabase"
 import HomeFeatured from "@/components/HomeFeatured"
 import HomeBotanical from "@/components/HomeBotanical"
 import ConsultaWhatsappForm from "@/components/ConsultaWhatsappForm"
@@ -21,16 +30,49 @@ export const metadata: Metadata = {
 }
 
 const handwriting = Caveat({ subsets: ["latin"], weight: "400", variable: "--font-note" })
+
 const categorias = [
-  { tipo: "Casa", label: "Casas", icon: House },
-  { tipo: "Departamento", label: "Departamentos", icon: Building2 },
-  { tipo: "Terreno", label: "Terrenos", icon: MapPin },
-  { tipo: "Lote", label: "Lotes", icon: Trees },
+  {
+    tipo: "Casa",
+    label: "Casas",
+    sub: "Residenciales y quintas",
+    imagen: "/filtro-casas-real.jpg",
+    icon: House,
+  },
+  {
+    tipo: "Departamento",
+    label: "Departamentos",
+    sub: "Frente al mar y centro",
+    imagen: "/filtro-departamentos-real.jpg",
+    icon: Building2,
+  },
+  {
+    tipo: "Terreno",
+    label: "Terrenos",
+    sub: "Para tu próximo proyecto",
+    imagen: "/filtro-terrenos-real.jpg",
+    icon: LandPlot,
+  },
+  {
+    tipo: "Lote",
+    label: "Lotes",
+    sub: "Entorno natural y parque",
+    imagen: "/filtro-lotes-real.jpg",
+    icon: Trees,
+  },
 ]
 
 export default async function Home() {
-  const [destacadas, config, resenas] = await Promise.all([getPropiedadesDestacadas(), getConfiguracion(), getResenasHome()])
+  const [destacadas, config, resenas, conteoPorTipo] = await Promise.all([
+    getPropiedadesDestacadas(),
+    getConfiguracion(),
+    getResenasHome(),
+    getConteoPorTipo(),
+  ])
+
   const propiedades = destacadas?.length ? destacadas : (await getPropiedades()).data || []
+  const totalPropiedades = Object.values(conteoPorTipo).reduce((a, b) => a + b, 0)
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
@@ -38,7 +80,13 @@ export default async function Home() {
     url: SITE_URL,
     image: `${SITE_URL}/fachada-inmobiliaria.jpg`,
     areaServed: "Necochea, Buenos Aires, Argentina",
-    address: { "@type": "PostalAddress", ...(config.direccion ? { streetAddress: config.direccion } : {}), addressLocality: "Necochea", addressRegion: "Buenos Aires", addressCountry: "AR" },
+    address: {
+      "@type": "PostalAddress",
+      ...(config.direccion ? { streetAddress: config.direccion } : {}),
+      addressLocality: "Necochea",
+      addressRegion: "Buenos Aires",
+      addressCountry: "AR",
+    },
     ...(config.telefono ? { telephone: config.telefono } : {}),
     ...(config.email ? { email: config.email } : {}),
   }
@@ -64,18 +112,69 @@ export default async function Home() {
         </div>
       </section>
 
-      <div className={s.categoryBand}>
-        <nav className={`${s.container} ${s.types}`} aria-label="Filtrar propiedades por categoría">
-          <div className={s.filterLabel}>
-            <span className={s.filterIcon}><SlidersHorizontal size={16} strokeWidth={1.6} /></span>
-            <span><strong>Filtrar propiedades</strong><small>Por categoría</small></span>
+      <section className={s.categoryBand} aria-label="Filtrar propiedades por categoría">
+        <div className={s.container}>
+          <div className={s.categoryHeader}>
+            <div className={s.categoryTitleGroup}>
+              <span className={s.categoryEyebrow}>Explorar por tipología</span>
+              <h2 className={s.categoryHeading}>Buscá según lo que necesitás</h2>
+            </div>
+            <div className={s.categoryQuickLinks}>
+              <Link href="/propiedades#venta" className={s.quickModeLink}>En venta</Link>
+              <span className={s.quickDivider} aria-hidden="true">·</span>
+              <Link href="/propiedades#alquiler" className={s.quickModeLink}>Alquiler anual</Link>
+              <span className={s.quickDivider} aria-hidden="true">·</span>
+              <Link href="/propiedades#alquiler-temporada" className={s.quickModeLink}>Temporada</Link>
+              <Link href="/propiedades" className={s.allTypesLink}>
+                Ver las {totalPropiedades} propiedades <ArrowRight size={14} />
+              </Link>
+            </div>
           </div>
-          <div className={s.filterOptions}>
-            {categorias.map(({ tipo, label, icon: Icon }) => <Link className={s.typeOption} key={tipo} href={`/propiedades?tipo=${tipo}`}><Icon size={17} strokeWidth={1.5} />{label}</Link>)}
-            <Link className={s.allTypes} href="/propiedades">Ver todas <ArrowRight size={15} /></Link>
+
+          <div className={s.categoryGrid}>
+            {categorias.map(({ tipo, label, sub, imagen, icon: Icon }) => {
+              const count = conteoPorTipo[tipo] || 0
+              return (
+                <Link
+                  key={tipo}
+                  href={`/propiedades?tipo=${encodeURIComponent(tipo)}`}
+                  className={s.categoryPhotoCard}
+                >
+                  <Image
+                    src={imagen}
+                    alt={`${label} en Necochea`}
+                    fill
+                    sizes="(max-width: 760px) 50vw, 25vw"
+                    className={s.categoryImg}
+                  />
+                  <div className={s.categoryOverlay} />
+                  <div className={s.categoryCardInner}>
+                    <div className={s.categoryCardTop}>
+                      <span className={s.categoryIconPill}>
+                        <Icon size={14} strokeWidth={1.7} />
+                      </span>
+                      {count > 0 && (
+                        <span className={s.categoryCountBadge}>
+                          {count} {count === 1 ? "propiedad" : "propiedades"}
+                        </span>
+                      )}
+                    </div>
+                    <div className={s.categoryCardBottom}>
+                      <div>
+                        <strong className={s.categoryName}>{label}</strong>
+                        <span className={s.categorySub}>{sub}</span>
+                      </div>
+                      <span className={s.categoryArrow} aria-hidden="true">
+                        <ArrowUpRight size={15} strokeWidth={1.8} />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              )
+            })}
           </div>
-        </nav>
-      </div>
+        </div>
+      </section>
 
       <section className={`${s.container} ${s.featured}`} aria-labelledby="featured-title">
         <HomeFeatured propiedades={propiedades} destacadas={Boolean(destacadas?.length)} />
@@ -145,7 +244,7 @@ export default async function Home() {
         <div className={s.container}>
           <div className={s.footerBrand}><BrandHouse className="h-9 w-11 shrink-0 text-[#e79754]" /><div><p className={s.eyebrow}>Inmobiliaria</p><span className={s.footerName}>Liliana Cirigliano</span></div></div>
           <nav aria-label="Navegación al pie"><Link href="/">Inicio</Link><Link href="/propiedades">Propiedades</Link><Link href="/nosotros">Nosotros</Link><Link href="/contacto">Contacto</Link><Link href="/privacidad">Política de Privacidad</Link></nav>
-                  <p>Necochea, Buenos Aires</p>
+          <p>Necochea, Buenos Aires</p>
         </div>
         <div className={`${s.container} ${s.footerBottom}`}><p>© {new Date().getFullYear()} Inmobiliaria Liliana Cirigliano.</p><p>Gestiones inmobiliarias</p></div>
       </footer>
