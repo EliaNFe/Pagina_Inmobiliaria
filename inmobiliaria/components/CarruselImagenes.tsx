@@ -96,11 +96,10 @@ export default function CarruselImagenes({ imagenes, titulo }: { imagenes: strin
   if (imagenes.length === 0) {
     return (
       <div style={{
-        background: "#F5F0EA", borderRadius: "6px", height: "420px",
+        background: "#f5f4f2", borderRadius: "24px", height: "420px",
         display: "flex", alignItems: "center", justifyContent: "center",
-        border: "1px solid #F0E4D8"
       }}>
-        <span style={{ color: "#A8A29E", fontSize: "14px" }}>Sin imágenes</span>
+        <span style={{ color: "#6e6e73", fontSize: "14px" }}>Sin imágenes</span>
       </div>
     )
   }
@@ -114,17 +113,16 @@ export default function CarruselImagenes({ imagenes, titulo }: { imagenes: strin
         }
         .viewer {
           position: relative;
-          border-radius: 2px;
+          border-radius: 24px;
           overflow: hidden;
-          border: 1px solid rgba(255,255,255,.18);
-          background: #e8e0d5;
-          height: clamp(380px, 52vw, 560px);
+          background: #f5f4f2;
+          height: clamp(380px, 50vw, 560px);
         }
         @media (max-width: 900px) {
           .viewer { height: clamp(340px, 52vw, 500px); }
         }
         @media (max-width: 640px) {
-          .viewer { height: clamp(300px, 85vw, 420px); }
+          .viewer { height: clamp(290px, 82vw, 420px); border-radius: 18px; }
         }
         .hint-ampliar {
           position: absolute;
@@ -207,16 +205,16 @@ export default function CarruselImagenes({ imagenes, titulo }: { imagenes: strin
         aria-roledescription="carrusel de fotos"
         aria-label={titulo}
       >
-        {/* Barra de progreso tipo stories */}
+        {/* Barra de progreso */}
         {imagenes.length > 1 && (
-          <div style={{ position: "absolute", top: "12px", left: "12px", right: "12px", display: "flex", gap: "4px", zIndex: 10 }}>
+          <div style={{ position: "absolute", top: "14px", left: "16px", right: "16px", display: "flex", gap: "5px", zIndex: 10 }}>
             {imagenes.map((_, i) => (
               <button
                 key={i}
                 onClick={() => irA(i)}
                 style={{
-                  flex: 1, height: "2.5px", border: "none", cursor: "pointer",
-                  background: i === actual ? "#8e806c" : "rgba(255,255,255,0.5)",
+                  flex: 1, height: "3px", border: "none", borderRadius: "999px", cursor: "pointer",
+                  background: i === actual ? "#c2540a" : "rgba(255,255,255,0.55)",
                   transition: "background 0.2s", padding: 0,
                 }}
                 aria-label={`Ir a foto ${i + 1}`}
@@ -251,10 +249,10 @@ export default function CarruselImagenes({ imagenes, titulo }: { imagenes: strin
               onClick={anterior}
               className="arrow"
               style={{
-                position: "absolute", left: "12px", top: "50%", transform: "translateY(-50%)",
-                background: "rgba(28,10,0,0.55)", color: "#fff", border: "1px solid rgba(255,255,255,0.25)",
-                borderRadius: "50%", width: "42px", height: "42px", cursor: "pointer",
-                fontSize: "18px", alignItems: "center", justifyContent: "center", zIndex: 10,
+                position: "absolute", left: "14px", top: "50%", transform: "translateY(-50%)",
+                background: "rgba(17,17,17,0.68)", color: "#fff", border: "none",
+                borderRadius: "50%", width: "40px", height: "40px", cursor: "pointer",
+                fontSize: "20px", alignItems: "center", justifyContent: "center", zIndex: 10,
               }}
               aria-label="Foto anterior"
             >
@@ -264,10 +262,10 @@ export default function CarruselImagenes({ imagenes, titulo }: { imagenes: strin
               onClick={siguiente}
               className="arrow"
               style={{
-                position: "absolute", right: "12px", top: "50%", transform: "translateY(-50%)",
-                background: "rgba(28,10,0,0.55)", color: "#fff", border: "1px solid rgba(255,255,255,0.25)",
-                borderRadius: "50%", width: "42px", height: "42px", cursor: "pointer",
-                fontSize: "18px", alignItems: "center", justifyContent: "center", zIndex: 10,
+                position: "absolute", right: "14px", top: "50%", transform: "translateY(-50%)",
+                background: "rgba(17,17,17,0.68)", color: "#fff", border: "none",
+                borderRadius: "50%", width: "40px", height: "40px", cursor: "pointer",
+                fontSize: "20px", alignItems: "center", justifyContent: "center", zIndex: 10,
               }}
               aria-label="Foto siguiente"
             >
@@ -278,10 +276,10 @@ export default function CarruselImagenes({ imagenes, titulo }: { imagenes: strin
 
         {/* Contador tipográfico */}
         <div style={{
-          position: "absolute", bottom: "14px", left: "14px",
-          background: "#f6f2eb", color: "#30291f",
-          fontSize: "11px", fontWeight: 500, padding: "9px 13px", borderRadius: "2px",
-          letterSpacing: "0.02em", zIndex: 10,
+          position: "absolute", bottom: "16px", left: "16px",
+          background: "rgba(255,255,255,0.92)", color: "#1d1d1f",
+          fontSize: "12px", fontWeight: 600, padding: "7px 14px", borderRadius: "999px",
+          letterSpacing: "0.01em", zIndex: 10,
         }}>
           {String(actual + 1).padStart(2, "0")} / {String(imagenes.length).padStart(2, "0")}
         </div>
@@ -290,9 +288,9 @@ export default function CarruselImagenes({ imagenes, titulo }: { imagenes: strin
         <button
           onClick={() => setLightboxAbierto(true)}
           style={{
-            position: "absolute", bottom: "14px", right: "14px",
-            background: "#f6f2eb", color: "#30291f", border: "none",
-            fontSize: "11px", fontWeight: 500, padding: "10px 14px", borderRadius: "2px",
+            position: "absolute", bottom: "16px", right: "16px",
+            background: "rgba(255,255,255,0.92)", color: "#1d1d1f", border: "none",
+            fontSize: "12px", fontWeight: 600, padding: "7px 14px", borderRadius: "999px",
             cursor: "pointer", zIndex: 10, display: "flex", alignItems: "center", gap: "6px",
           }}
           aria-label="Ver todas las fotos en pantalla completa"
@@ -305,7 +303,7 @@ export default function CarruselImagenes({ imagenes, titulo }: { imagenes: strin
       </div>
 
       {imagenes.length > 1 && (
-        <div style={{ display: "flex", gap: "10px", marginTop: "14px", overflowX: "auto", width: "100%" }}>
+        <div style={{ display: "flex", gap: "10px", marginTop: "14px", overflowX: "auto", width: "100%", paddingBottom: "4px" }}>
           {imagenes.map((img, i) => (
             <button
               key={i}
@@ -313,21 +311,21 @@ export default function CarruselImagenes({ imagenes, titulo }: { imagenes: strin
               onClick={() => irA(i)}
               style={{
                 cursor: "pointer", padding: 0, background: "none", border: "none",
-                flexShrink: 0, width: "84px",
+                flexShrink: 0, width: "86px",
               }}
               aria-label={`Ir a foto ${i + 1}`}
               aria-current={i === actual}
             >
               <div style={{
-                width: "84px", height: "62px", borderRadius: "2px", overflow: "hidden",
-                opacity: i === actual ? 1 : 0.5, transition: "opacity 0.2s",
+                width: "86px", height: "62px", borderRadius: "10px", overflow: "hidden",
+                opacity: i === actual ? 1 : 0.52, transition: "opacity 0.2s",
               }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={img} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               </div>
               <div style={{
-                height: "2px", marginTop: "6px",
-                background: i === actual ? "#8e806c" : "transparent",
+                height: "2.5px", borderRadius: "999px", marginTop: "6px",
+                background: i === actual ? "#c2540a" : "transparent",
               }} />
             </button>
           ))}
@@ -343,7 +341,7 @@ export default function CarruselImagenes({ imagenes, titulo }: { imagenes: strin
           aria-label={`Galería de fotos — ${titulo}`}
           onClick={e => { if (e.target === e.currentTarget) setLightboxAbierto(false) }}
           style={{
-            position: "fixed", inset: 0, background: "rgba(15,8,3,0.96)",
+            position: "fixed", inset: 0, background: "rgba(17,17,17,0.97)",
             zIndex: 1000, display: "flex", flexDirection: "column",
           }}
         >

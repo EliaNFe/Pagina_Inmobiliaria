@@ -1,83 +1,560 @@
-.contacto { --cream:#f7eee3; --ink:#29170d; --clay:#b34c1c; background:var(--cream); color:var(--ink); overflow:clip; }
-.container { width:min(1200px,calc(100% - 96px)); margin-inline:auto; }
-.contacto h1,.contacto h2,.contacto h3,.contacto p,.contacto figure { margin:0; }
-.contacto h1,.contacto h2 { font-family:var(--font-display),Georgia,serif; font-weight:500; letter-spacing:-.055em; }
-.contacto em { font-weight:500; color:var(--clay); }
-.contacto a { text-decoration:none; }
-.contacto a:focus-visible,.map:focus-visible { outline:2px solid var(--clay); outline-offset:6px; }
-.eyebrow { font-size:10px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--clay); }
-.hero { padding-block:64px 60px; border-bottom:1px solid #dfcebc; }
-.heroInner { text-align:center; }
-.hero h1 { font-family:var(--font-body),sans-serif; font-size:clamp(28px,3.2vw,42px); font-weight:500; letter-spacing:-.035em; line-height:1.25; margin-top:18px; text-wrap:balance; }
-.intro { max-width:460px; margin:16px auto 0 !important; font-size:15px; line-height:1.85; color:#705d4d; text-wrap:balance; }
-.button { display:inline-flex; align-items:center; justify-content:space-between; gap:20px; min-height:54px; padding:7px 7px 7px 23px; border-radius:999px; background:var(--clay); color:#fff8ef; font-size:12px; font-weight:600; transition:background .2s; }
-.button > span { display:grid; place-items:center; width:39px; height:39px; border:1px solid #ffffff60; border-radius:50%; transition:transform .25s; }
-.button:hover { background:#913c19; }
-.button:hover > span { transform:rotate(12deg); }
-.channels { padding-block:78px 82px; scroll-margin-top:100px; }
-.sectionHeading { display:grid; grid-template-columns:1.4fr 1fr; gap:15px 65px; align-items:end; }
-.sectionHeading .eyebrow { grid-column:1/-1; }
-.sectionHeading h2 { font-size:clamp(29px,3vw,40px); line-height:1.25; }
-.sectionHeading > p:last-child { max-width:320px; font-size:13px; line-height:1.8; color:#705d4d; justify-self:end; }
-.channelGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:55px; margin-top:36px; }
-.channel { display:flex; align-items:center; gap:18px; padding:25px 3px; border-bottom:1px solid #dac6b2; transition:color .2s; color:var(--ink); }
-.channelIcon { color:var(--clay); flex-shrink:0; }
-.channelCopy { flex:1; min-width:0; }
-.channelCopy strong { display:block; font-size:16px; font-weight:500; }
-.channelCopy small { display:block; font-size:12px; color:#786454; margin-top:6px; overflow-wrap:anywhere; }
-.channelArrow { display:grid; place-items:center; width:39px; height:39px; border:1px solid #cdb194; border-radius:50%; flex-shrink:0; transition:background .2s,color .2s,transform .2s; }
-.channel:hover .channelArrow { background:var(--clay); color:white; transform:rotate(10deg); }
-.channel:hover { color:var(--clay); }
-.empty { line-height:1.8; }
-.visit { padding-block:80px; background:#eee0cf; scroll-margin-top:72px; }
-.visitGrid { display:grid; grid-template-columns:.85fr 1.35fr; gap:72px; align-items:center; }
-.visit h2 { font-size:clamp(38px,4vw,54px); line-height:1.13; margin-top:21px; }
-.visitIntro { margin-top:24px !important; font-size:14px; line-height:1.85; color:#705d4d; max-width:330px; }
-.visitDetail { display:flex; gap:14px; margin-top:25px; }
-.visitDetail svg { color:var(--clay); flex-shrink:0; }
-.visitDetail h3 { font-size:12px; font-weight:700; }
-.visitDetail p { font-size:13px; color:#705d4d; line-height:1.8; margin-top:5px; white-space:pre-line; overflow-wrap:anywhere; }
-.directions { margin-top:28px; background:transparent; border:1px solid #b99879; color:var(--ink); }
-.directions > span { border-color:#b99879; }
-.directions:hover { background:#e1c9af; }
-.mapComposition { min-width:0; overflow:hidden; border:1px solid #cfb598; border-radius:28px 28px 5px 5px; background:var(--cream); }
-.mapHeader { padding:22px 24px; display:flex; align-items:center; gap:9px; font-size:12px; font-weight:600; }
-.mapHeader > span:last-child { font-size:9px; font-weight:400; color:#705d4d; margin-left:auto; }
-.mapDot { width:7px; height:7px; border-radius:50%; background:var(--clay); flex-shrink:0; }
-.map { display:block; border:0; width:100%; height:410px; background:#dfd4bf; }
-.mapCaption { display:flex; align-items:center; gap:9px; padding:18px 24px; font-size:10px; color:#705d4d; }
-.mapCaption svg { flex-shrink:0; color:var(--clay); }
-.footer { background:#1c0a00; color:#d2b79f; padding-block:38px 23px; }
-.footerTop { display:flex; align-items:center; justify-content:space-between; gap:25px; }
-.brand { display:flex; align-items:center; gap:13px; color:#f7eee3; font-family:var(--font-display),Georgia,serif; font-size:20px; }
-.brand svg { color:#e79754; flex-shrink:0; }
-.brand small { display:block; font-family:var(--font-body),sans-serif; font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:#e79754; margin-bottom:5px; }
-.footerTop > p { font-family:var(--font-display),Georgia,serif; font-size:18px; line-height:1.5; }
-.footerTop em { color:#e79754; }
-.footer nav { display:flex; gap:24px; font-size:11px; }
-.footer nav a { padding-block:12px; }
-.footer nav a:hover { color:#fff8ef; }
-.footerBottom { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:30px; padding-top:20px; border-top:1px solid #573821; font-size:10px; }
-@media (max-width:1050px) {
-.container { width:calc(100% - 64px); }
-.visitGrid { gap:35px; grid-template-columns:1fr 1.2fr; }
-.mapHeader > span:last-child { display:none; }
-.footerTop > p { display:none; }
+/* ==========================================================
+   CONTACTO — SISTEMA VISUAL UNIFICADO ESTILO APPLE
+   Superficies: #ffffff · #f5f4f2 · #111111
+   Tipografía: Manrope · Acento: #c2540a
+   ========================================================== */
+.contacto {
+  --ink: #1d1d1f;
+  --ink-secondary: #6e6e73;
+  --ink-light: #f5f5f7;
+  --ink-light-muted: #a1a1a6;
+  --surface-white: #ffffff;
+  --surface-soft: #f5f4f2;
+  --surface-dark: #111111;
+  --accent: #c2540a;
+  --accent-hover: #a14306;
+  --line: #e5e5e7;
+  --line-dark: rgba(255, 255, 255, 0.14);
+  background: var(--surface-white);
+  color: var(--ink);
+  font-family: var(--font-body), -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
 }
-@media (max-width:760px) {
-.container { width:calc(100% - 40px); }
-.hero { padding-block:54px 52px; }
-.intro { font-size:14px; }
-.channels { padding-block:50px; }
-.sectionHeading { grid-template-columns:1fr; gap:15px; }
-.sectionHeading > p:last-child { justify-self:start; }
-.channelGrid { grid-template-columns:1fr; margin-top:20px; }
-.visit { padding-block:50px; }
-.visitGrid { grid-template-columns:1fr; gap:35px; }
-.visitIntro { max-width:460px; }
-.map { height:340px; }
-.mapHeader,.mapCaption { padding-inline:16px; }
-.footerTop { align-items:flex-start; flex-direction:column; gap:20px; }
-.footer nav { flex-wrap:wrap; }
+
+.contacto h1,
+.contacto h2,
+.contacto h3,
+.contacto p {
+  margin: 0;
+  font-family: var(--font-body), -apple-system, BlinkMacSystemFont, sans-serif;
 }
-@media (prefers-reduced-motion:reduce) { .contacto * { transition:none !important; } }
+
+.contacto a {
+  text-decoration: none;
+}
+
+.contacto a:focus-visible,
+.map:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(1160px, calc(100% - 88px));
+  margin-inline: auto;
+}
+
+/* ==========================================================
+   1. ENCABEZADO
+   ========================================================== */
+.hero {
+  background: var(--surface-white);
+  padding: 72px 0 60px;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  margin-bottom: 12px !important;
+}
+
+.twoToneHeading {
+  font-size: clamp(36px, 4.4vw, 56px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  max-width: 820px;
+  text-wrap: balance;
+}
+
+.twoToneHeading strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.twoToneHeading span {
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.heroMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 38px;
+}
+
+.advisor {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.advisorAvatar {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+}
+
+.advisorAvatarImg {
+  object-fit: cover;
+  object-position: 68% 36%;
+  transform: scale(1.75);
+  transform-origin: 68% 34%;
+}
+
+.advisor strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.advisor span {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  margin-top: 2px;
+}
+
+.pillPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.22s ease, transform 0.22s ease;
+}
+
+.pillPrimary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================
+   2. CANALES DIRECTOS
+   ========================================================== */
+.sectionSoft {
+  background: var(--surface-soft);
+  padding-block: 88px;
+}
+
+.sectionLight {
+  background: var(--surface-white);
+  padding-block: 96px;
+}
+
+.sectionTitle {
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.036em;
+  max-width: 720px;
+  text-wrap: balance;
+}
+
+.sectionTitle strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sectionTitle span {
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.channelGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 56px;
+  margin-top: 40px;
+  border-top: 1px solid #dedee2;
+}
+
+.channel {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 26px 4px;
+  border-bottom: 1px solid #dedee2;
+  color: var(--ink);
+  transition: color 0.2s ease, padding-left 0.25s ease;
+}
+
+.channelIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.channelCopy {
+  flex: 1;
+  min-width: 0;
+}
+
+.channelCopy strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.channelCopy small {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+
+.channelArrow {
+  color: var(--ink-secondary);
+  flex-shrink: 0;
+  transition: transform 0.25s ease, color 0.2s ease;
+}
+
+.channel:hover {
+  color: var(--accent);
+}
+
+.channel:hover .channelIcon {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.channel:hover .channelArrow {
+  color: var(--accent);
+  transform: translate(3px, -3px);
+}
+
+.empty {
+  margin-top: 20px !important;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================
+   3. OFICINA Y MAPA
+   ========================================================== */
+.visitGrid {
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.visitCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.visitIntro {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  max-width: 420px;
+}
+
+.visitList {
+  width: 100%;
+  margin: 6px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.visitList > div {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.visitList dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin-bottom: 6px;
+}
+
+.visitList dt svg {
+  color: var(--accent);
+}
+
+.visitList dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.appleLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  transition: opacity 0.2s ease, gap 0.22s ease;
+}
+
+.appleLink:hover {
+  opacity: 0.8;
+  gap: 7px;
+}
+
+.mapFrame {
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+}
+
+.map {
+  display: block;
+  border: 0;
+  width: 100%;
+  height: 440px;
+}
+
+/* ==========================================================
+   4. CIERRE OSCURO WHATSAPP CON PLAYA AÉREA BLUREADA
+   ========================================================== */
+.whatsappBand {
+  position: relative;
+  z-index: 10;
+  isolation: isolate;
+  background: var(--surface-dark);
+  color: var(--ink-light);
+  padding-block: 92px;
+}
+
+.bandBackdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.bandBackdropImg {
+  object-fit: cover;
+  object-position: center 42%;
+  filter: blur(5px) saturate(1.12) contrast(1.08);
+  transform: scale(1.08);
+}
+
+.bandScrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      95deg,
+      rgba(13, 13, 15, 0.88) 0%,
+      rgba(15, 15, 17, 0.72) 50%,
+      rgba(15, 15, 17, 0.68) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(17, 17, 17, 0.72) 0%,
+      rgba(17, 17, 17, 0.22) 38%,
+      rgba(17, 17, 17, 0.8) 100%
+    );
+}
+
+.bandGrid {
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.bandCopy h2 {
+  font-size: clamp(32px, 3.6vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  color: #ffffff;
+}
+
+.bandCopy p {
+  font-size: 16px;
+  line-height: 1.62;
+  color: #d4d4d8;
+  max-width: 420px;
+  margin-top: 16px !important;
+}
+
+.bandForm {
+  width: 100%;
+  max-width: 460px;
+  justify-self: end;
+}
+
+/* ==========================================================
+   5. FOOTER UNIFICADO
+   ========================================================== */
+.footer {
+  margin-top: auto;
+  background: var(--surface-dark);
+  color: var(--ink-light-muted);
+  border-top: 1px solid var(--line-dark);
+  padding-block: 30px 28px;
+}
+
+.footerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: 13px;
+}
+
+.footerBrand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.footer nav {
+  display: flex;
+  gap: 26px;
+}
+
+.footer nav a {
+  color: var(--ink-light-muted);
+  transition: color 0.2s ease;
+}
+
+.footer nav a:hover {
+  color: #ffffff;
+}
+
+.footerBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-dark);
+  font-size: 12px;
+  color: #7c7c82;
+}
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+@media (max-width: 1040px) {
+  .container {
+    width: calc(100% - 64px);
+  }
+
+  .visitGrid,
+  .bandGrid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .bandForm {
+    max-width: 100%;
+    justify-self: stretch;
+  }
+}
+
+@media (max-width: 760px) {
+  .container {
+    width: calc(100% - 36px);
+  }
+
+  .hero {
+    padding: 40px 0 36px;
+  }
+
+  .heroMetaRow {
+    margin-top: 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .pillPrimary {
+    width: 100%;
+  }
+
+  .sectionSoft,
+  .sectionLight,
+  .whatsappBand {
+    padding-block: 58px;
+  }
+
+  .channelGrid {
+    grid-template-columns: 1fr;
+    margin-top: 26px;
+  }
+
+  .channel {
+    padding: 20px 0;
+  }
+
+  .mapFrame {
+    border-radius: 18px;
+  }
+
+  .map {
+    height: 320px;
+  }
+
+  .footerTop,
+  .footerBottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .footer nav {
+    flex-wrap: wrap;
+    gap: 12px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contacto * {
+    transition: none !important;
+  }
+}

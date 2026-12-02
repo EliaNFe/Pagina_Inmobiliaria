@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  images: {
+    qualities: [75, 90],
+  },
   experimental: {
     serverActions: {
       // Por default Next.js corta el request a los Server Actions en 1MB.

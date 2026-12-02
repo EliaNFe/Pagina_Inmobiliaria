@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Home, Building2, Users, MessageCircle, ArrowRight } from "lucide-react"
@@ -14,39 +15,50 @@ const links = [
 
 export default function Navbar() {
   const pathname = usePathname()
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 32)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
 
   // El panel de admin tiene su propia navegación interna;
   // el navbar público no debe superponerse ahí.
   if (pathname?.startsWith("/admin")) return null
 
+  const isHome = pathname === "/"
+
   // Si ya estamos en Home, hacemos scroll suave en vez de saltar de golpe.
   // Si venimos de otra página, dejamos que el Link navegue normal (el ancla igual funciona).
   const handleConsultaClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (pathname === "/") {
+    if (isHome) {
       e.preventDefault()
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
       document.getElementById("consulta")?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" })
     }
   }
 
+  const desktopHeaderStyle = {
+    backgroundColor: scrolled || !isHome ? "rgba(18, 18, 20, 0.92)" : "rgba(18, 18, 20, 0.52)",
+    borderBottom: scrolled || !isHome ? "1px solid rgba(255, 255, 255, 0.1)" : "1px solid rgba(255, 255, 255, 0.06)",
+    backdropFilter: "saturate(180%) blur(20px)",
+    WebkitBackdropFilter: "saturate(180%) blur(20px)",
+  }
+
   return (
     <>
-      {/* Navbar de escritorio con vidrio oscuro sobre el hero */}
+      {/* Navbar de escritorio con transición suave entre hero y scroll */}
       <header
-        className="hidden md:block fixed top-0 inset-x-0 z-50"
-        style={{
-          background: "linear-gradient(100deg, rgba(29, 26, 25, 0.76), rgba(49, 37, 32, 0.58) 52%, rgba(39, 31, 29, 0.7))",
-          borderBottom: "1px solid rgba(247, 205, 164, 0.13)",
-          backdropFilter: "blur(22px) saturate(130%)",
-          WebkitBackdropFilter: "blur(22px) saturate(130%)",
-          boxShadow: "0 6px 24px rgba(22, 12, 7, 0.1)",
-        }}
+        className="hidden md:block fixed top-0 inset-x-0 z-50 transition-all duration-300"
+        style={desktopHeaderStyle}
       >
         <div className="mx-auto grid h-[78px] w-[90%] max-w-[1480px] grid-cols-[1fr_auto_1fr] items-center gap-8">
 
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 leading-none justify-self-start" style={{ textDecoration: "none" }}>
-            <BrandHouse className="h-9 w-[48px] shrink-0 text-[#e79754]" />
+          <Link href="/" className="group flex items-center gap-3 leading-none justify-self-start" style={{ textDecoration: "none" }}>
+            <BrandHouse className="h-9 w-[48px] shrink-0 text-[#e79754] transition-transform duration-300 group-hover:scale-105" />
             <span className="flex flex-col">
             <span className="text-[9px] tracking-[0.3em] text-[#e79754] font-medium uppercase">
               Inmobiliaria
@@ -69,7 +81,7 @@ export default function Navbar() {
                   className="group relative py-3 text-[13px] font-normal tracking-[0.01em] transition-colors"
                   style={{
                     textDecoration: "none",
-                    color: active ? "#efa767" : "rgba(255,255,255,0.84)",
+                    color: active ? "#f2ad6f" : "rgba(255,248,240,0.86)",
                   }}
                 >
                   {link.label}
@@ -83,14 +95,14 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* CTA — lleva a la sección de consulta con scroll suave; efecto de relleno "wipe" al pasar el mouse */}
+          {/* CTA — lleva a la sección de consulta con scroll suave */}
           <Link
             href="/#consulta"
             onClick={handleConsultaClick}
-            className="group inline-flex h-[46px] shrink-0 items-center justify-center gap-2.5 rounded-full bg-transparent px-[18px] text-[13px] font-normal tracking-[0.01em] text-[#efa15f] transition-colors hover:bg-[#e79754]/[0.08] justify-self-end"
+            className="group inline-flex h-[46px] shrink-0 items-center justify-center gap-2.5 rounded-full bg-[#e79754]/[0.07] px-[20px] text-[13px] font-medium tracking-[0.01em] text-[#f4b174] transition-all duration-300 hover:bg-[#bd521d] hover:text-white justify-self-end"
             style={{
               textDecoration: "none",
-              border: "1px solid rgba(231,151,84,0.62)",
+              border: "1px solid rgba(231,151,84,0.58)",
             }}
           >
             <span className="inline-flex h-[18px] w-[18px] items-center justify-center">
@@ -103,7 +115,7 @@ export default function Navbar() {
             <ArrowRight
               size={15}
               strokeWidth={1.6}
-              className="ml-1 transition-transform duration-300 group-hover:translate-x-1"
+              className="ml-0.5 transition-transform duration-300 group-hover:translate-x-1"
             />
           </Link>
         </div>
@@ -112,18 +124,33 @@ export default function Navbar() {
       {/* Espaciador para que el contenido no quede debajo de la barra fija */}
       <div className="hidden md:block h-[78px]" />
 
-      <header className="flex md:hidden items-center justify-between gap-4 bg-[#1C0A00] px-5 py-5 text-[#F7F2EA] border-b border-white/15">
-        <Link href="/" className="flex items-center gap-2.5"><BrandHouse /><span className="flex flex-col gap-1"><span className="text-[9px] uppercase tracking-[.2em] text-[#dba37b]">Inmobiliaria</span><span className="font-display text-[17px]">Liliana Cirigliano</span></span></Link>
-        <Link href="/#consulta" onClick={handleConsultaClick} className="text-xs border-b border-[#dba37b] pb-1">Hablemos</Link>
+      <header className="flex md:hidden items-center justify-between gap-4 bg-[#111111] px-5 py-3.5 text-[#f5f5f7] border-b border-white/10">
+        <Link href="/" className="flex items-center gap-2.5" style={{ textDecoration: "none" }}>
+          <BrandHouse className="h-7 w-9 shrink-0 text-[#e07a39]" />
+          <span className="flex flex-col">
+            <span className="text-[8.5px] uppercase tracking-[.22em] text-[#a1a1a6]">Inmobiliaria</span>
+            <span className="text-[15px] font-semibold tracking-[-0.02em] text-white leading-tight">Liliana Cirigliano</span>
+          </span>
+        </Link>
+        <Link
+          href="/#consulta"
+          onClick={handleConsultaClick}
+          className="inline-flex items-center justify-center rounded-full bg-[#c2540a] px-3.5 py-1.5 text-[12px] font-semibold text-white"
+          style={{ textDecoration: "none" }}
+        >
+          Hablemos
+        </Link>
       </header>
 
-      {/* NAV MOBILE — tab bar inferior, sólida, sin blur */}
+      {/* NAV MOBILE — tab bar inferior minimalista */}
       <nav
         aria-label="Navegación móvil"
         className="flex md:hidden fixed bottom-0 inset-x-0 z-50 justify-between px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2"
         style={{
-          background: "#1C0A00",
-          borderTop: "1px solid rgba(242,178,122,0.14)",
+          background: "rgba(17, 17, 17, 0.94)",
+          backdropFilter: "saturate(180%) blur(20px)",
+          WebkitBackdropFilter: "saturate(180%) blur(20px)",
+          borderTop: "1px solid rgba(255, 255, 255, 0.1)",
         }}
       >
         {links.map((link) => {
@@ -134,20 +161,20 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               aria-current={active ? "page" : undefined}
-              className="relative flex flex-col items-center gap-1 py-2 px-3 flex-1"
+              className="relative flex flex-col items-center gap-1 py-1.5 px-3 flex-1"
               style={{ textDecoration: "none" }}
             >
               <span
-                className="absolute top-0 h-px transition-all duration-300"
+                className="absolute top-0 h-[2px] rounded-full transition-all duration-300"
                 style={{
-                  width: active ? "28px" : "0px",
-                  background: "#C2540A",
+                  width: active ? "24px" : "0px",
+                  background: "#f08d49",
                 }}
               />
-              <Icon size={19} strokeWidth={1.8} color={active ? "#F2B27A" : "rgba(255,255,255,0.45)"} />
+              <Icon size={19} strokeWidth={1.8} color={active ? "#f08d49" : "rgba(255,255,255,0.5)"} />
               <span
                 className="text-[10px] font-semibold tracking-wide"
-                style={{ color: active ? "#F2B27A" : "rgba(255,255,255,0.45)" }}
+                style={{ color: active ? "#f5f5f7" : "rgba(255,255,255,0.5)" }}
               >
                 {link.label}
               </span>
